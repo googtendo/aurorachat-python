@@ -56,8 +56,9 @@ def history():
                 continue                
             content = unquote(parts[2])
             timestamp = int(parts[3])
+            platform = unquote(parts[4]) if len(parts) > 4 else ""
             time = datetime.fromtimestamp(timestamp).strftime("%H:%M")
-            console.print(f"[{time}] <{messenger}> ", end="")
+            console.print(f"[{time}] ({platform}) <{messenger}> ", end="")
             console.print(format_message(content))
 
 # markdown
@@ -217,6 +218,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     if response != "ok|":
         print(response)
         exit()
+    s.sendall(b"platform|python\n")
     # account server saving
     accounts[SERVER[0]] = (username, password)
     account_data = []
@@ -263,10 +265,11 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
                 content = parts[2]
                 timestamp = int(parts[3])
                 content = unquote(content)
+                platform = unquote(parts[4]) if len(parts) > 4 else ""
                 time = datetime.fromtimestamp(timestamp).strftime("%H:%M")
                 chatbox = readline.get_line_buffer()
                 print("\r\033[2K", end="")
-                message = Text(f"[{time}] <")
+                message = Text(f"[{time}] ({platform}) <")
                 if "[DISCORD]" in messenger:
                     username, tag = messenger.split("[DISCORD]", 1)
                     message.append(username)
