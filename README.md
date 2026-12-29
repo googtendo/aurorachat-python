@@ -1,11 +1,15 @@
-Welcome to the aurorachat repository!
-This is the Python client for Aurorachat.
-For more clients and stuff, see the main repo. The license, code of conduct, and security/contributing guidelines in the main repo also apply here.
 
-This repository is open for contributions! If you'd like to, you may open a PR or an issue, contributing helps us as we develop aurorachat!
-How to run
-Install Python and run
-```
+<h1 align="center">Welcome to the aurorachat repository!</h1>
+This is the Python client for Aurorachat.<br>
+For more clients and stuff, see the <a href="https://github.com/googtendo/aurorachat">main repo</a>.
+The license, code of conduct, and security/contributing guidelines in the main repo also apply here.
+
+<br>This repository is <b>open</b> for contributions! If you'd like to, you may open a PR or an issue, contributing helps us as we develop aurorachat!
+
+<h1 align="center">How to run aurorachat</h1>
+
+Install Python, and run
+```sh
 pip -r requirements.txt
 python auc.py
 ```
